@@ -1,3 +1,7 @@
+## Disclaimer
+
+This project was created as part of a technical assessment. The implementation, design decisions, and documentation are my own original work. This repository is shared for portfolio and educational purposes.
+
 # SGX Downloader
 
 A robust Python-based tool for downloading derivative data from Singapore Exchange (SGX). This tool automates the daily download of tick data, trade cancellation files, and their structure files with comprehensive error handling, retry logic, and recovery capabilities.
