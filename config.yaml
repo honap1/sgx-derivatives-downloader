@@ -1,0 +1,59 @@
+# SGX Downloader Configuration
+
+# SGX Website URLs
+sgx:
+  base_url: "https://www.sgx.com/research-education/derivatives"
+  download_base_url: "https://links.sgx.com/1.0.0/derivatives-historical"
+  
+# Files to download
+files:
+  WEBPXTICK:
+    pattern: "WEBPXTICK_DT-{date}.zip"
+    description: "Tick data zip file"
+  TickData_structure:
+    pattern: "TickData_structure.dat"
+    description: "Tick data structure file"
+  TC:
+    pattern: "TC_{date}.txt"
+    description: "Trade cancellation text file"
+  TC_structure:
+    pattern: "TC_structure.dat"
+    description: "Trade cancellation structure file"
+
+# Download settings
+download:
+  timeout: 30
+  max_retries: 3
+  retry_delay_base: 5  # seconds - will use exponential backoff
+  chunk_size: 8192
+  user_agent: "SGX-Downloader/1.0"
+  
+# Database settings
+database:
+  path: "sgx_data.db"
+  
+# Directory settings
+directories:
+  downloads: "downloads"
+  logs: "logs"
+  
+# Logging settings
+logging:
+  console_level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  file_level: "DEBUG"
+  log_file: "logs/sgx_downloader.log"
+  error_log_file: "logs/sgx_errors.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+# Recovery settings
+recovery:
+  auto_retry_enabled: true
+  retry_interval_hours: 6
+  max_retry_days: 7
+  
+# Index update settings
+index:
+  earliest_date: "2013-04-05"  # Oldest available data on SGX
+  update_lookback_days: 30  # How many days to check when updating index
